@@ -30,8 +30,10 @@ theorem wishpool_solution : wishpool_target_prop := by
     rw [snellmanVectors_eq] <;> rfl
   apply equal_shift_kozlov_deficiency_divisible n hn A L
   · intro r hr
-    rw [← proper_eq]
+    change A.eval (r : ℚ) = ((properSumset n r).ncard : ℚ)
+    rw [← proper_eq r]
     exact hA r hr
   · intro r hr
-    rw [← lattice_eq]
+    change L.eval (r : ℚ) = ((dilateLattice n r).ncard : ℚ)
+    rw [← lattice_eq r]
     exact hL r hr
