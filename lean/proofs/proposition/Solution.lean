@@ -22,8 +22,16 @@ private theorem snellmanVectors_eq (n : ℕ) : snellmanVectors n = SnF n := by
 
 theorem wishpool_solution : wishpool_target_prop := by
   intro n hn A L hA hL
+  have proper_eq (r : ℕ) : snellmanProperSumset n r = properSumset n r := by
+    unfold snellmanProperSumset properSumset
+    rw [snellmanVectors_eq] <;> rfl
+  have lattice_eq (r : ℕ) : snellmanDilateLattice n r = dilateLattice n r := by
+    unfold snellmanDilateLattice snellmanKozlovSimplex dilateLattice realVectors
+    rw [snellmanVectors_eq] <;> rfl
   apply equal_shift_kozlov_deficiency_divisible n hn A L
-  · simpa only [AgreesOnPositiveRanks, snellmanProperSumset, snellmanVectors_eq,
-      properSumset, sumTuple] using hA
-  · simpa only [AgreesOnPositiveRanks, snellmanDilateLattice, snellmanKozlovSimplex,
-      snellmanVectors_eq, dilateLattice, realVectors, realVector, castIntVector] using hL
+  · intro r hr
+    rw [← proper_eq]
+    exact hA r hr
+  · intro r hr
+    rw [← lattice_eq]
+    exact hL r hr
