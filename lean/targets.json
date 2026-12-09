@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-090606-BAFD-SnellmanEqualShiftKozlovDeficiency",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 1$, let $S_n$ be the set of $f$-vectors of simplicial complexes on $[n]=\\{1,\\dots,n\\}$ that contain every vertex. A complex is a family of subsets of $[n]$ closed under taking subsets, and coordinate $k$, for $0\\le k\\le n$, counts faces with $k$ vertices. Let $\\operatorname{Koz}(n)=\\operatorname{conv}_{\\mathbb R}(S_n)$.\n\nFor every positive integer rank $r$, define\n$$\na_n(r)=\\#\\left\\{\\sum_{i=1}^{r}v_i\\,\\middle|\\,v_i\\in S_n\\right\\},\n\\qquad\nL_n(r)=\\#\\left(\\mathbb Z^{n+1}\\cap r\\operatorname{Koz}(n)\\right).\n$$\nIs $X(X+1)$ a divisor of $L-A$ in $\\mathbb Q[X]$ for every $n\\ge 1$ and every pair of polynomials $A,L\\in\\mathbb Q[X]$ satisfying $A(r)=a_n(r)$ and $L(r)=L_n(r)$ for all positive integers $r$?",
+          "title": "Snellman’s equal-shift Kozlov deficiency divisibility question",
+          "value": "The difference counts lattice points that are missing from the proper equal-shift sumset. The question asks whether its polynomial continuation has the same two roots in every ground-set size."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 1$，令 $S_n$ 为顶点集 $[n]=\\{1,\\dots,n\\}$ 上含有全部顶点的单纯复形的 $f$-向量集合。单纯复形是对取子集封闭的子集族，第 $k$ 个坐标（$0\\le k\\le n$）计数含有 $k$ 个顶点的面。令 $\\operatorname{Koz}(n)=\\operatorname{conv}_{\\mathbb R}(S_n)$。\n\n对每个正整数秩 $r$，定义\n$$\na_n(r)=\\#\\left\\{\\sum_{i=1}^{r}v_i\\,\\middle|\\,v_i\\in S_n\\right\\},\n\\qquad\nL_n(r)=\\#\\left(\\mathbb Z^{n+1}\\cap r\\operatorname{Koz}(n)\\right).\n$$\n对于每个 $n\\ge 1$，若 $A,L\\in\\mathbb Q[X]$ 满足对所有正整数 $r$ 都有 $A(r)=a_n(r)$ 和 $L(r)=L_n(r)$，那么在 $\\mathbb Q[X]$ 中是否总有 $X(X+1)\\mid L-A$？",
+          "title": "Snellman 的等移位 Kozlov 格点缺额整除性问题",
+          "value": "两种计数之差给出等移位和集中缺失的格点数。本题问其多项式延拓是否在任意底集大小下都以 0 和 −1 为根。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jan Snellman"
+        ],
+        "locator": "arXiv:2611.26110v1, §10, item 2 (Fill rates), final equal-shift divisibility question, printed p. 52.",
+        "path": "README.md",
+        "prior_credit": "Jan Snellman poses the divisibility question in §10. Corollaries 34–35 give polynomiality of the counts and divisibility for n ≤ 5, with the proper count credited to Part II, Theorem 36. TrureTuring contributors prove the affirmative answer for every n ≥ 1 using transfer matrices for the two counts and agreement of the polynomial continuations at 0 and −1.",
+        "revision": "1654b3b76be9cb8f3026ed9fb767ed10a1801acb",
+        "sha256": "2c39d28bd0d92204a6134c9d3a142764f709de6d6715795f5efdf303db15fa7c"
+      },
+      "state": "preparing",
+      "target_digest": "ac0c834ddee7348eda2960f3c368d52fd2a020ed5f756c9283a135bb8933593b"
+    }
+  }
 }
