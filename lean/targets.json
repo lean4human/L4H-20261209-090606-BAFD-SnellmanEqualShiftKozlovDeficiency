@@ -24,6 +24,30 @@
           "value": "两种计数之差给出等移位和集中缺失的格点数。本题问其多项式延拓是否在任意底集大小下都以 0 和 −1 为根。"
         }
       },
+      "review": {
+        "boundary_cases": "Rank one gives the original carrier and hull lattice. At n = 1 both counts equal one at every positive rank. The paper treats n at most three by equality of the counts and n = 4 and 5 by explicit differences. Zero and minus one are polynomial arguments.",
+        "correspondence": {
+          "conclusion": "In Q[X], the product X times (X + 1) divides L minus A, where L interpolates the lattice count and A interpolates the proper sumset count.",
+          "correspondence": "Fin n identifies the vertices and Fin (n + 1) indexes face sizes. The tuple sum image and the real-dilate lattice preimage give the two literal counts. Their positive-rank interpolation hypotheses and the polynomial divisibility preserve the final source question.",
+          "definitions": "Sections 1.1 and 2.2 define the proper f-vectors and their shifted sumset and hull. Equal shifts are all zero by equation (1). Section 6.2 identifies the hull with r Koz(n) and the two counts with a(r) and the Ehrhart polynomial.",
+          "hypotheses": "The ground set has positive size n. Each interpolant is rational and agrees with its defining count at every positive rank. The family is proper, meaning all vertices are present.",
+          "reviewer": "site-review-gaD3GjcZBJf_yFH3DOz5DSXB1zz44kXj8r9gkIjhtsE",
+          "scope": "The final sentence of item 2 poses divisibility. The preceding request for a general-n formula and the positive-gap Perron-root question are independent pieces of the same item.",
+          "source_statement": "In arXiv:2611.26110v1, Section 10 item 2 on page 52 asks whether the equal-shift lattice deficiency polynomial is always divisible by r(r + 1)."
+        },
+        "dependencies": "The target defines its combinatorial carriers locally using Mathlib. The proof candidate imports the fixed TrureTuring theorem and identifies the proper carrier and dilate lattice definitionally after an extensional comparison of proper-family predicates.",
+        "domains": "Positive ground-set sizes and ranks are represented by naturals with explicit positivity. The proper tuples have natural coordinates, the lattice vectors have integer coordinates, and the hull uses real coordinates. The polynomial ring is over the rationals.",
+        "evidence": {
+          "audit_sha256": "60e6e8519d2d0671c7af2647b7f9cccd70ca2c59014ff1536a2a42ec49e18234",
+          "owner_pull_request": 1,
+          "proposal_sha256": "02c83c53de738bd19e6b41d503e7295662f7da4330b4b61ca1a9a64725321e4a"
+        },
+        "nonvacuity": "The family containing the empty face and all singletons supplies a proper vector at every positive n. Both count polynomials exist by Corollary 34 and the pinned existence theorem. Equality at all positive integers determines a polynomial uniquely.",
+        "preparer": "site-publication-1654b3b76be9cb8f3026ed9fb767ed10a1801acb",
+        "reviewer": "site-review-gaD3GjcZBJf_yFH3DOz5DSXB1zz44kXj8r9gkIjhtsE",
+        "source_sha256": "2c39d28bd0d92204a6134c9d3a142764f709de6d6715795f5efdf303db15fa7c",
+        "target_digest": "ac0c834ddee7348eda2960f3c368d52fd2a020ed5f756c9283a135bb8933593b"
+      },
       "source": {
         "authors": [
           "Jan Snellman"
@@ -34,7 +58,7 @@
         "revision": "1654b3b76be9cb8f3026ed9fb767ed10a1801acb",
         "sha256": "2c39d28bd0d92204a6134c9d3a142764f709de6d6715795f5efdf303db15fa7c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ac0c834ddee7348eda2960f3c368d52fd2a020ed5f756c9283a135bb8933593b"
     }
   }

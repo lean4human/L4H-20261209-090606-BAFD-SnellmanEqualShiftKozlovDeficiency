@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1, the empty face and the unique singleton exhaust the available faces. Ground-set size zero lies outside the proposition.",
+      "clause": "proper-complexes",
+      "conclusion": "The predicate selects exactly the proper simplicial complexes used to define S_n, with the void complex excluded.",
+      "definitions": "Fin n is identified with the paper's [n] by adding one to each index. Finsets represent precisely the subsets and families of this finite ground set.",
+      "dependencies": "The local predicate uses finite subsets and subset inclusion. The solution identifies it by extensionality with the three fields of upstream IsComplex.",
+      "hypotheses": "The family is closed downward and contains every singleton. For n at least one, downward closure from a singleton also forces the explicit empty face.",
+      "nonvacuity": "For every allowed n, the family consisting of the empty face and all singletons is downward closed and meets both membership requirements.",
+      "quantifiers": "For each positive n, a family D is tested against every face s, every candidate subface t and every vertex i on the fixed ground set.",
+      "scope_and_credit": "Snellman defines proper complexes in Section 2.2 on page 6. Section 1.1 on page 3 specifies their use in the proper sumset.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coordinate zero equals one and coordinate one equals n throughout the image. The index Fin (n + 1) includes the coordinate for faces of size n.",
+      "clause": "face-vector-carrier",
+      "conclusion": "The image contains exactly the possible proper f-vectors and gives one vector for each distinct sequence of coordinate counts.",
+      "definitions": "The image of snellmanFVector on proper families is S_n. Each coordinate is the cardinality of the filter by the number of vertices of a face.",
+      "dependencies": "The target uses Finset.filter, Finset.card and Set.image. After identifying the proper-family predicates, the filter count agrees definitionally with upstream fEntry.",
+      "hypotheses": "The source of the image uses snellmanIsProper, so every vector arises from a downward-closed family containing all singleton faces of the ground set.",
+      "nonvacuity": "The empty face together with all singletons gives the vector whose first entries are 1 and n and whose higher entries are zero.",
+      "quantifiers": "For every eligible family and each k in Fin (n + 1), the coordinate counts all of its faces of size k. The carrier ranges over all eligible families.",
+      "scope_and_credit": "The f-vector and the distinct proper carrier are Snellman's conventions in Sections 1.1 and 2.2, on pages 3 and 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At rank one the image is S_n. At n = 1 every positive rank has the unique total (r, r). The interpolation premises begin at rank one.",
+      "clause": "proper-equal-shift-sumset",
+      "conclusion": "The cardinality of the image is a_n(r), the number of distinct sums. Repeated summands are allowed and equal totals are counted once.",
+      "definitions": "The image of the coordinatewise sum on functions from Fin r is precisely the r-fold Minkowski sum of the proper f-vector carrier.",
+      "dependencies": "Mathlib finite sums and Set.image implement the sumset. The solution identifies it with properSumset by unfolding upstream sumTuple and replacing the carrier.",
+      "hypotheses": "Equation (1) starts the shifts at zero, so equality of all shifts forces the zero shift vector. Each summand lies in the same S_n.",
+      "nonvacuity": "A constant tuple with the proper f-vector of the family of singletons gives at least one total at every positive rank.",
+      "quantifiers": "For a fixed n and each positive rank r, all r-tuples are considered, with membership in S_n required for every indexed component.",
+      "scope_and_credit": "The construction specializes Snellman's equation (2) on page 3 to zero shifts and the counting function a(r) in Corollary 34 on page 30.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At rank one this is the lattice of points in Koz(n). At n = 1 the real dilate and the integer intersection both have just the point (r, r).",
+      "clause": "real-dilate-lattice",
+      "conclusion": "The lattice carrier is the full ambient integer lattice intersected with r Koz(n), and its cardinality is L_n(r).",
+      "definitions": "Natural f-vector coordinates embed into the reals before convexHull is applied. Integer coordinates embed into the same real space for membership in the dilate.",
+      "dependencies": "Mathlib supplies real convexHull, scalar action on sets and Set.ncard. The solution unfolds upstream realVectors, realVector and castIntVector to identify dilateLattice.",
+      "hypotheses": "The carrier is the convex hull of the proper vectors and the dilation uses the scalar r. An integer vector is eligible exactly when its real image belongs to that dilate.",
+      "nonvacuity": "For every positive n and r, the r-fold multiple of any proper f-vector belongs to the dilate and has integer coordinates.",
+      "quantifiers": "For each n and rank r, the lattice carrier ranges over all integer vectors with one coordinate for each k from zero through n.",
+      "scope_and_credit": "Snellman's equation (3) on page 3 defines the Minkowski hull. Section 6.2 on page 30 identifies the equal-shift hull with r Koz(n).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank one is included. Ranks zero and minus one are values of the polynomial continuations and are outside the count-agreement premises.",
+      "clause": "positive-rank-interpolation",
+      "conclusion": "These two conditions specify the unique interpolants for the given n, so the downstream conclusion applies to the count polynomials named in the paper.",
+      "definitions": "Polynomial.eval is at the rational image of r. The counts use Set.ncard on the two finite carriers and their values are cast from naturals to rationals.",
+      "dependencies": "The positive-rank hypotheses unfold to the pinned AgreesOnPositiveRanks after the two carriers are identified. The finiteness of the integer carrier follows from boundedness of the finite convex hull and its dilate.",
+      "hypotheses": "A must agree with the proper sumset count and L with the lattice count, each at every positive rank. The statement assumes no degree bound or endpoint values.",
+      "nonvacuity": "Corollary 34 gives polynomiality and the pinned equal_shift_count_polynomials_exist gives both rational witnesses for every positive n. Infinitely many rational rank values give uniqueness.",
+      "quantifiers": "The proposition first fixes any positive n and then universally binds A and L in Q[X]. Each agreement premise quantifies over every positive natural r independently.",
+      "scope_and_credit": "Part III, Corollary 34 on page 30 credits Part II, Theorem 36 for polynomiality of the proper count and supplies the lattice count comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source records zero deficiency for n at most three and divisibility at n = 4 and n = 5. The target covers every positive n, including these cases.",
+      "clause": "divisibility",
+      "conclusion": "The frozen proposition requires the product X times (X + 1) to divide L minus A in Q[X], equivalent to vanishing of the deficiency at both zero and minus one.",
+      "definitions": "Polynomial.X denotes the indeterminate of Q[X]. The deficiency is L minus A, with lattice count first and proper sumset count second.",
+      "dependencies": "The pinned TrureTuring proof uses paired transfer-matrix endpoints, then factors the difference at zero and minus one. The wrapper proves wishpool_target_prop directly.",
+      "hypotheses": "The preceding two agreement premises and the restriction n at least one are the full input to divisibility. The equal-shift specialization is fixed by the count definitions.",
+      "nonvacuity": "The rational interpolants exist for all allowed n. For instance n = 1 admits A = L = 1, and the paper gives a nonzero divisible difference at n = 4.",
+      "quantifiers": "Every n at least one and every rational pair agreeing with the two counts lie in the scope of the affirmative divisibility assertion.",
+      "scope_and_credit": "Snellman asks the final yes-or-no question in Section 10 item 2 on page 52. The fixed TrureTuring theorem gives the affirmative answer. The preceding request seeks a formula in general n.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "02c83c53de738bd19e6b41d503e7295662f7da4330b4b61ca1a9a64725321e4a",
+  "repository": "lean4human/L4H-20261209-090606-BAFD-SnellmanEqualShiftKozlovDeficiency",
+  "reviewer_operation": "site-review-gaD3GjcZBJf_yFH3DOz5DSXB1zz44kXj8r9gkIjhtsE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README formalizes the final yes-or-no question in Section 10 item 2 on page 52. The anchors cover the proper family predicate and face coordinates, the distinct sumset at zero shifts, the integer lattice of the real dilate, the two positive-rank interpolation premises and rational divisibility in the stated direction. Corollary 34 establishes polynomiality and the pinned existence theorem supplies rational witnesses. Corollary 8 and Corollary 35 cover small cases. The general-n formula request and the positive-gap ratio remain separate from the final question.",
+  "source_digest": "2c39d28bd0d92204a6134c9d3a142764f709de6d6715795f5efdf303db15fa7c",
+  "target_id": "proposition"
+}

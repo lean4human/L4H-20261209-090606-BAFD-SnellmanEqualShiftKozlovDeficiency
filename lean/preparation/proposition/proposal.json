@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 1$, let $S_n$ be the set of $f$-vectors of simplicial complexes on $[n]=\\{1,\\dots,n\\}$ that contain every vertex. A complex is a family of subsets of $[n]$ closed under taking subsets, and coordinate $k$, for $0\\le k\\le n$, counts faces with $k$ vertices. Let $\\operatorname{Koz}(n)=\\operatorname{conv}_{\\mathbb R}(S_n)$.",
+      "id": "proper-complexes",
+      "lean_fragment": "def snellmanIsProper {n : ℕ} (D : Finset (Finset (Fin n))) : Prop :=\n  (∀ ⦃s t : Finset (Fin n)⦄, s ∈ D → t ⊆ s → t ∈ D) ∧\n    ∅ ∈ D ∧ ∀ i : Fin n, {i} ∈ D",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n\\ge 1$, let $S_n$ be the set of $f$-vectors of simplicial complexes on $[n]=\\{1,\\dots,n\\}$ that contain every vertex. A complex is a family of subsets of $[n]$ closed under taking subsets, and coordinate $k$, for $0\\le k\\le n$, counts faces with $k$ vertices. Let $\\operatorname{Koz}(n)=\\operatorname{conv}_{\\mathbb R}(S_n)$.",
+      "id": "face-vector-carrier",
+      "lean_fragment": "def snellmanFVector {n : ℕ} (D : Finset (Finset (Fin n))) : Fin (n + 1) → ℕ :=\n  fun k => (D.filter fun s => s.card = k.val).card\n\n/-- The set `S_n` of proper f-vectors. -/\ndef snellmanVectors (n : ℕ) : Set (Fin (n + 1) → ℕ) :=\n  snellmanFVector '' {D | snellmanIsProper D}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer rank $r$, define\n$$\na_n(r)=\\#\\left\\{\\sum_{i=1}^{r}v_i\\,\\middle|\\,v_i\\in S_n\\right\\},",
+      "id": "proper-equal-shift-sumset",
+      "lean_fragment": "def snellmanProperSumset (n r : ℕ) : Set (Fin (n + 1) → ℕ) :=\n  (fun s : Fin r → (Fin (n + 1) → ℕ) => fun k => ∑ i, s i k) ''\n    {s | ∀ i, s i ∈ snellmanVectors n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "L_n(r)=\\#\\left(\\mathbb Z^{n+1}\\cap r\\operatorname{Koz}(n)\\right).",
+      "id": "real-dilate-lattice",
+      "lean_fragment": "def snellmanKozlovSimplex (n : ℕ) : Set (Fin (n + 1) → ℝ) :=\n  convexHull ℝ ((fun v : Fin (n + 1) → ℕ => fun k => (v k : ℝ)) '' snellmanVectors n)\n\n/-- Integer vectors in the real dilation by `r`. -/\ndef snellmanDilateLattice (n r : ℕ) : Set (Fin (n + 1) → ℤ) :=\n  {z | (fun k => (z k : ℝ)) ∈ (r : ℝ) • snellmanKozlovSimplex n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $X(X+1)$ a divisor of $L-A$ in $\\mathbb Q[X]$ for every $n\\ge 1$ and every pair of polynomials $A,L\\in\\mathbb Q[X]$ satisfying $A(r)=a_n(r)$ and $L(r)=L_n(r)$ for all positive integers $r$?",
+      "id": "positive-rank-interpolation",
+      "lean_fragment": "  ∀ (n : ℕ), 1 ≤ n → ∀ (A L : ℚ[X]),\n    (∀ r : ℕ, 0 < r → A.eval (r : ℚ) = ((snellmanProperSumset n r).ncard : ℚ)) →\n    (∀ r : ℕ, 0 < r → L.eval (r : ℚ) = ((snellmanDilateLattice n r).ncard : ℚ)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $X(X+1)$ a divisor of $L-A$ in $\\mathbb Q[X]$ for every $n\\ge 1$ and every pair of polynomials $A,L\\in\\mathbb Q[X]$ satisfying $A(r)=a_n(r)$ and $L(r)=L_n(r)$ for all positive integers $r$?",
+      "id": "divisibility",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 1 ≤ n → ∀ (A L : ℚ[X]),\n    (∀ r : ℕ, 0 < r → A.eval (r : ℚ) = ((snellmanProperSumset n r).ncard : ℚ)) →\n    (∀ r : ℕ, 0 < r → L.eval (r : ℚ) = ((snellmanDilateLattice n r).ncard : ℚ)) →\n    Polynomial.X * (Polynomial.X + 1) ∣ L - A",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1654b3b76be9cb8f3026ed9fb767ed10a1801acb",
+  "reading": {
+    "en": {
+      "contribution": "The target states the affirmative divisibility question for the two literal equal-shift counts. The candidate Lean proof identifies both carriers with the fixed upstream definitions and applies the divisibility theorem.",
+      "credit": "Jan Snellman poses the divisibility question in arXiv:2611.26110v1, Section 10 item 2, page 52. Corollary 34 gives polynomiality and credits Part II, Theorem 36 for the proper count. Corollary 8 and Corollaries 34–35 establish the small-size cases. TrureTuring contributors prove the all-size divisibility at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+      "motivation": "The two finite counts measure how many lattice points of an equal-shift Kozlov dilate are missed by the proper sumset. The proposed factors constrain the polynomial continuation of that discrepancy in every positive ground-set size.",
+      "statement": "For every integer $n\\ge 1$, let $S_n$ be the set of $f$-vectors of simplicial complexes on $[n]=\\{1,\\dots,n\\}$ that contain every vertex. A complex is a family of subsets of $[n]$ closed under taking subsets, and coordinate $k$, for $0\\le k\\le n$, counts faces with $k$ vertices. Let $\\operatorname{Koz}(n)=\\operatorname{conv}_{\\mathbb R}(S_n)$.\n\nFor every positive integer rank $r$, define\n$$\na_n(r)=\\#\\left\\{\\sum_{i=1}^{r}v_i\\,\\middle|\\,v_i\\in S_n\\right\\},\n\\qquad\nL_n(r)=\\#\\left(\\mathbb Z^{n+1}\\cap r\\operatorname{Koz}(n)\\right).\n$$\nIs $X(X+1)$ a divisor of $L-A$ in $\\mathbb Q[X]$ for every $n\\ge 1$ and every pair of polynomials $A,L\\in\\mathbb Q[X]$ satisfying $A(r)=a_n(r)$ and $L(r)=L_n(r)$ for all positive integers $r$?",
+      "title": "Snellman’s equal-shift Kozlov deficiency divisibility question"
+    },
+    "zh": {
+      "contribution": "冻结目标陈述最后一个整除性问句的肯定方向。拟提交解答逐一识别两种计数的载体，并引用固定提交中证明全范围整除性的声明。",
+      "credit": "Jan Snellman 在 arXiv:2611.26110v1 第 52 页第 10 节第 2 项提出整除性问题。推论 34 给出多项式性，并将真复形和集计数的多项式性归于第二篇定理 36。推论 8 与推论 34–35 给出小规模情形。全范围的整除性由 TrureTuring 固定提交 837f9c718ae0607cf45876459311ba4677717d22 中的定理证明。",
+      "motivation": "这两个有限集合的基数之差，计数等移位 Kozlov 多面体中不能由真复形的向量和得到的格点。原问考察这一缺额多项式在所有正底集大小下是否都有两个指定的根。",
+      "statement": "对每个整数 $n\\ge 1$，令 $S_n$ 为顶点集 $[n]=\\{1,\\dots,n\\}$ 上含有全部顶点的单纯复形的 $f$-向量集合。单纯复形是对取子集封闭的子集族，第 $k$ 个坐标（$0\\le k\\le n$）计数含有 $k$ 个顶点的面。令 $\\operatorname{Koz}(n)=\\operatorname{conv}_{\\mathbb R}(S_n)$。\n\n对每个正整数秩 $r$，定义\n$$\na_n(r)=\\#\\left\\{\\sum_{i=1}^{r}v_i\\,\\middle|\\,v_i\\in S_n\\right\\},\n\\qquad\nL_n(r)=\\#\\left(\\mathbb Z^{n+1}\\cap r\\operatorname{Koz}(n)\\right).\n$$\n对于每个 $n\\ge 1$，若 $A,L\\in\\mathbb Q[X]$ 满足对所有正整数 $r$ 都有 $A(r)=a_n(r)$ 和 $L(r)=L_n(r)$，那么在 $\\mathbb Q[X]$ 中是否总有 $X(X+1)\\mid L-A$？",
+      "title": "Snellman 的等移位 Kozlov 格点缺额整除性问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-090606-BAFD-SnellmanEqualShiftKozlovDeficiency",
+  "review_scope": {
+    "boundary_cases": "Rank one gives the original carrier and hull lattice. At n = 1 both counts equal one at every positive rank. The paper treats n at most three by equality of the counts and n = 4 and 5 by explicit differences. Zero and minus one are polynomial arguments.",
+    "correspondence": {
+      "conclusion": "In Q[X], the product X times (X + 1) divides L minus A, where L interpolates the lattice count and A interpolates the proper sumset count.",
+      "correspondence": "Fin n identifies the vertices and Fin (n + 1) indexes face sizes. The tuple sum image and the real-dilate lattice preimage give the two literal counts. Their positive-rank interpolation hypotheses and the polynomial divisibility preserve the final source question.",
+      "definitions": "Sections 1.1 and 2.2 define the proper f-vectors and their shifted sumset and hull. Equal shifts are all zero by equation (1). Section 6.2 identifies the hull with r Koz(n) and the two counts with a(r) and the Ehrhart polynomial.",
+      "hypotheses": "The ground set has positive size n. Each interpolant is rational and agrees with its defining count at every positive rank. The family is proper, meaning all vertices are present.",
+      "reviewer": "site-review-gaD3GjcZBJf_yFH3DOz5DSXB1zz44kXj8r9gkIjhtsE",
+      "scope": "The final sentence of item 2 poses divisibility. The preceding request for a general-n formula and the positive-gap Perron-root question are independent pieces of the same item.",
+      "source_statement": "In arXiv:2611.26110v1, Section 10 item 2 on page 52 asks whether the equal-shift lattice deficiency polynomial is always divisible by r(r + 1)."
+    },
+    "dependencies": "The target defines its combinatorial carriers locally using Mathlib. The proof candidate imports the fixed TrureTuring theorem and identifies the proper carrier and dilate lattice definitionally after an extensional comparison of proper-family predicates.",
+    "domains": "Positive ground-set sizes and ranks are represented by naturals with explicit positivity. The proper tuples have natural coordinates, the lattice vectors have integer coordinates, and the hull uses real coordinates. The polynomial ring is over the rationals.",
+    "nonvacuity": "The family containing the empty face and all singletons supplies a proper vector at every positive n. Both count polynomials exist by Corollary 34 and the pinned existence theorem. Equality at all positive integers determines a polynomial uniquely.",
+    "preparer": "site-publication-1654b3b76be9cb8f3026ed9fb767ed10a1801acb",
+    "reviewer": "site-review-gaD3GjcZBJf_yFH3DOz5DSXB1zz44kXj8r9gkIjhtsE",
+    "source_sha256": "2c39d28bd0d92204a6134c9d3a142764f709de6d6715795f5efdf303db15fa7c",
+    "target_digest": "ac0c834ddee7348eda2960f3c368d52fd2a020ed5f756c9283a135bb8933593b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jan Snellman"
+    ],
+    "locator": "arXiv:2611.26110v1, §10, item 2 (Fill rates), final equal-shift divisibility question, printed p. 52.",
+    "path": "README.md",
+    "prior_credit": "Jan Snellman poses the divisibility question in §10. Corollaries 34–35 give polynomiality of the counts and divisibility for n ≤ 5, with the proper count credited to Part II, Theorem 36. TrureTuring contributors prove the affirmative answer for every n ≥ 1 using transfer matrices for the two counts and agreement of the polynomial continuations at 0 and −1.",
+    "revision": "1654b3b76be9cb8f3026ed9fb767ed10a1801acb",
+    "sha256": "2c39d28bd0d92204a6134c9d3a142764f709de6d6715795f5efdf303db15fa7c"
+  },
+  "source_digest": "2c39d28bd0d92204a6134c9d3a142764f709de6d6715795f5efdf303db15fa7c",
+  "sources": {
+    "README.md": {
+      "sha256": "2c39d28bd0d92204a6134c9d3a142764f709de6d6715795f5efdf303db15fa7c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Algebra.Polynomial.Roots\nimport Mathlib.Analysis.Convex.Combination\nimport Mathlib.Data.Real.Basic\nimport Mathlib.Data.Set.Card\n\nopen scoped BigOperators Pointwise Polynomial\n\n/-- A downset on `Fin n` containing the empty face and every vertex. -/\ndef snellmanIsProper {n : ℕ} (D : Finset (Finset (Fin n))) : Prop :=\n  (∀ ⦃s t : Finset (Fin n)⦄, s ∈ D → t ⊆ s → t ∈ D) ∧\n    ∅ ∈ D ∧ ∀ i : Fin n, {i} ∈ D\n\n/-- Coordinate `k` counts faces with `k` vertices. -/\ndef snellmanFVector {n : ℕ} (D : Finset (Finset (Fin n))) : Fin (n + 1) → ℕ :=\n  fun k => (D.filter fun s => s.card = k.val).card\n\n/-- The set `S_n` of proper f-vectors. -/\ndef snellmanVectors (n : ℕ) : Set (Fin (n + 1) → ℕ) :=\n  snellmanFVector '' {D | snellmanIsProper D}\n\n/-- The distinct sums of `r` proper f-vectors, with repetitions allowed among the summands. -/\ndef snellmanProperSumset (n r : ℕ) : Set (Fin (n + 1) → ℕ) :=\n  (fun s : Fin r → (Fin (n + 1) → ℕ) => fun k => ∑ i, s i k) ''\n    {s | ∀ i, s i ∈ snellmanVectors n}\n\n/-- The real convex hull of the proper f-vectors. -/\ndef snellmanKozlovSimplex (n : ℕ) : Set (Fin (n + 1) → ℝ) :=\n  convexHull ℝ ((fun v : Fin (n + 1) → ℕ => fun k => (v k : ℝ)) '' snellmanVectors n)\n\n/-- Integer vectors in the real dilation by `r`. -/\ndef snellmanDilateLattice (n r : ℕ) : Set (Fin (n + 1) → ℤ) :=\n  {z | (fun k => (z k : ℝ)) ∈ (r : ℝ) • snellmanKozlovSimplex n}\n\n/-- Snellman, arXiv:2611.26110v1, §10 item 2, final question. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 1 ≤ n → ∀ (A L : ℚ[X]),\n    (∀ r : ℕ, 0 < r → A.eval (r : ℚ) = ((snellmanProperSumset n r).ncard : ℚ)) →\n    (∀ r : ℕ, 0 < r → L.eval (r : ℚ) = ((snellmanDilateLattice n r).ncard : ℚ)) →\n    Polynomial.X * (Polynomial.X + 1) ∣ L - A\n",
+    "state": "preparing",
+    "target_digest": "ac0c834ddee7348eda2960f3c368d52fd2a020ed5f756c9283a135bb8933593b"
+  },
+  "target_id": "proposition"
+}
